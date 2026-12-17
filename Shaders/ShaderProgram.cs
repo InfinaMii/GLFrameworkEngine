@@ -331,10 +331,10 @@ namespace GLFrameworkEngine
             GL.LinkProgram(program);
             foreach (var shader in shaders)
             {
-                Console.WriteLine($"{shader.type.ToString("g")}:");
-
                 string log = GL.GetShaderInfoLog(shader.id);
-                Console.WriteLine(log);
+                if (string.IsNullOrEmpty(log)) continue;
+                
+                Console.WriteLine($"{shader.type.ToString("g")}:\n{log}");
             }
             LoadAttributes(program);
             LoadUniorms(program);

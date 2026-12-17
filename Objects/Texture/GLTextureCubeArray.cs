@@ -81,7 +81,7 @@ namespace GLFrameworkEngine
                 cubemapSurfaces.Add(surfaces[a].mipmaps[0]);
 
             int depth = surfaces.Count;
-            Console.WriteLine($"depth {depth}");
+            Console.WriteLine($"Loading cube array with depth {depth}");
 
             byte[] buffer = ByteUtils.CombineArray(cubemapSurfaces.ToArray());
 
